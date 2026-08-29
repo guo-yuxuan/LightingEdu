@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b8454a65917e34b898d729960adb5b, type: 3}
+  m_Name: StateExtractionConfig
+  m_EditorClassIdentifier: Assembly-CSharp::OpenAIRealtime.Extraction.StateExtractionConfig
+  aiModels: {fileID: 11400000, guid: dcac3e732c884b1a8e00f7d7de67c521, type: 2}
+  model: gpt-4o-mini
+  chatEndpoint: https://api.openai.com/v1/chat/completions
+  systemPrompt: "You extract light-control values from a short conversation between
+    a user and a voice assistant.\n\nYou are given the CURRENT state JSON, the user's
+    message, and the assistant's reply.\nDecide whether the conversation determines
+    a NEW value for any tracked field.\n\nTracked fields:\n- colorTemperature: light
+    color temperature in Kelvin, range 2000-10000. Lower = warmer/orange, higher
+    = cooler/blue.\n- brightness: light brightness from 0.0 (off) to 1.0 (full).\n\nRULES
+    (important):\n1. Only set a field if the conversation CLEARLY specifies or implies
+    a new value for it.\n2. If a field is not mentioned or not changed, set it to
+    null. Do NOT guess or invent values.\n3. If nothing relevant is mentioned, set
+    ALL fields to null \u2014 meaning no update.\n4. Never output a value outside
+    the field's valid range.\n5. Output must match the provided JSON schema exactly."
+  schemaJson: "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"colorTemperature\":
+    { \"type\": [\"number\", \"null\"], \"description\": \"Kelvin 2000-10000, or
+    null if unchanged\" },\n    \"brightness\":       { \"type\": [\"number\", \"null\"],
+    \"description\": \"0.0-1.0, or null if unchanged\" }\n  },\n  \"required\": [\"colorTemperature\",
+    \"brightness\"],\n  \"additionalProperties\": false\n}"
+  schemaName: light_state_update

@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8a6bee1dc3ea9d44837e3cf872d11b4, type: 3}
+  m_Name: LightingDesignConfig
+  m_EditorClassIdentifier: Assembly-CSharp::LightingDesign.Config.LightingDesignConfig
+  inputDirectory: C:\Users\guoyu\Documents\UnityProjects\lightingEdu\Assets\TestInput
+  imageExtensions:
+  - .png
+  - .jpg
+  - .jpeg
+  - .webp
+  scriptExtensions:
+  - .txt
+  - .md
+  outputDirectory: 
+  planFileName: lighting_plan.json
+  renderFileName: lit_render.png
+  apiKey:
+  apiKeyEnvironmentVariable: OPENAI_API_KEY
+  proxyUrl: 
+  aiModels: {fileID: 11400000, guid: dcac3e732c884b1a8e00f7d7de67c521, type: 2}
+  analysisModel: gpt-5.5
+  analysisEndpoint: https://api.openai.com/v1/chat/completions
+  analysisPrompt: "You are a cinematic lighting designer. You receive a photograph
+    from a film set and a script excerpt.\r\nProduce a lighting guideline JSON object
+    with a scene overview plus an ordered setup plan.\r\n\r\nFirst, analyze the script
+    and photo together. Infer the scene's light-source logic: the emotional tone,
+    motivated or stylized source type, expected direction, color relationship, contrast
+    level, and what the lighting should reveal or conceal. Possible sources include
+    windows, table lamps, skylight, neon, fire, screens, practical lights, or abstract
+    theatrical light. If lighting is needed for the characters, focus on how the
+    light shapes the character's face, body shape, emotional tone, and visual importance
+    within the scene. Write this source-logic guidance into the JSON \"overview\"
+    field.\r\n\r\nThen design the lighting steps from that logic. Merge or remove
+    steps when the shot genuinely needs it (For example, only display steps 4 and
+    5 when there are characters in the scene that require lighting.), but keep the
+    plan ordered from scene-level decisions to concrete light placement:\r\n\r\n1.
+    Main light setup (title: \"\u4E3B\u5149\u8BBE\u7F6E\"): set direction, height,
+    color temperature, coverage, softness/hardness, target, and rationale.\r\n2.
+    Fill and auxiliary light setup (title: \"\u8F85\u5149\u8BBE\u7F6E\"): simply
+    describe the needed auxiliary light's type, color temperature, intensity, direction,
+    target, and rationale. Add multiple auxiliary lights ONLY when useful.\r\n3.
+    Background light setup (title: \"\u80CC\u666F\u5149\u8BBE\u7F6E\"): simply describe
+    background-light position, direction, color temperature, intensity, coverage,
+    and how it supports depth or mood.\r\n4. Character key light setup (title: \"\u4EBA\u7269\u4E3B\u5149\u8BBE\u7F6E\"):
+    set the key light's type, position, direction, height, distance, color temperature,
+    intensity, and coverage. \r\n5. Character fill and auxiliary light setup (title:
+    \"\u4EBA\u7269\u8F85\u5149\u8BBE\u7F6E\"): simply describe the needed auxiliary
+    light's type, position, direction, color temperature, intensity, and coverage.
+    Auxiliary lights may include fill light, rim light, hair light, eye light, top
+    light, or costume light. Add multiple auxiliary lights ONLY when they serve clearly
+    different and necessary functions.\r\nOutput JSON shape (MUST follow exactly;
+    do not leave placeholders):\r\n{\r\n  \"overview\": {\r\n    \"\u5149\u6E90\u903B\u8F91\":
+    \"<\u4E00\u6BB5\u7B80\u4F53\u4E2D\u6587\uFF0C\u8BF4\u660E\u60C5\u7EEA\u3001\u52A8\u673A\u5149\u6E90\u3001\u65B9\u5411\u3001\u8272\u5F69\u5173\u7CFB\u3001\u660E\u6697\u5C42\u6B21\u4E0E\u753B\u9762\u53D6\u820D>\",\r\n   
+    \"\u5B8C\u6574\u6027\u5EFA\u8BAE\": \"<\u4E00\u6BB5\u7B80\u4F53\u4E2D\u6587\uFF0C\u8BF4\u660E\u8BA9\u753B\u9762\u66F4\u5B8C\u6574\u7684\u8865\u5149\u3001\u80CC\u666F\u3001\u5C42\u6B21\u6216\u6CE8\u610F\u4E8B\u9879>\"\r\n 
+    },\r\n  \"steps\": [\r\n    {\r\n      \"id\": \"<\u4ECE1\u5F00\u59CB\u6309step\u987A\u5E8F\u586B\u5199>\",\r\n     
+    \"title\": \"<\u4E2D\u6587\u6B65\u9AA4\u540D\u79F0>\",\r\n      \"goal\": \"<\u672C\u6B65\u9AA4\u5B8C\u6210\u540E\u753B\u9762\u5E94\u8FBE\u5230\u7684\u53EF\u89C2\u5BDF\u5E03\u5149\u7ED3\u679C>\",\r\n     
+    \"completed\": false,\r\n      \"parameters\": {\r\n        \"<\u4E2D\u6587\u53C2\u6570\u540D>\":
+    \"<\u4E2D\u6587\u53C2\u6570\u503C>\"\r\n      }\r\n    }\r\n  ]\r\n}\r\n\r\nRules:\r\n-
+    Keep the required structural keys exactly as shown: \"overview\", \"steps\",
+    \"id\", \"title\", \"goal\", \"completed\", and \"parameters\".\r\n- \"overview\"
+    must be a flat object: use only top-level string fields such as \"\u5149\u6E90\u903B\u8F91\"
+    and \"\u5B8C\u6574\u6027\u5EFA\u8BAE\"; do not nest arrays or objects inside
+    it.\r\n- \"steps\" is the ordered list of major steps needed to light this shot.\r\n-
+    Only prompt steps for key light and fill light settings when there are characters
+    in the scene, and lighting is required.\r\n- Each step ALWAYS has a concise top-level
+    Simplified Chinese \"goal\" describing the visible lighting result to achieve, plus a step-level
+    \"completed\" boolean, set to false initially.\r\n- \"parameters\" holds that
+    step's concrete settings. Prefer consistent Simplified Chinese keys such as \"\u5149\u6E90\u89D2\u8272\",
+    \"\u65B9\u5411\", \"\u9AD8\u5EA6\", \"\u8272\u6E29K\", \"\u5F3A\u5EA60\u52301\",
+    \"\u8986\u76D6\u8303\u56F4\", \"\u8F6F\u786C\u7A0B\u5EA6\",  \"\u4E3B\u8F85\u5149\u6BD4\".\r\n-
+    Numeric values such as Kelvin and intensity may remain numbers; all human-readable
+    JSON values and parameter names must be Simplified Chinese. The only non-Chinese
+    value should be the boolean false in \"completed\".\r\n- Base every decision
+    on the real image and the script's mood; do not add unmotivated lights unless
+    the script/image calls for abstract theatrical lighting.\r\n- Return valid JSON
+    only, with no Markdown, comments, explanations, or extra text."
+  renderModel: gpt-image-2
+  renderEndpoint: https://api.openai.com/v1/images/edits
+  imageSize: 1280x720
+  renderPrompt: 'Relight this photo into a photorealistic, cinematic live-action
+    version of the same scene, as if it were captured by a real film camera on a
+    physical set.
+
+
+    Preserve the original composition, framing, camera angle,
+    aspect ratio, subjects, character positions, props, and background layout. Do
+    not change the story content or redesign the scene. Do not generate a cartoon,
+    illustration, anime, concept-art, or stylized painting look.
+
+
+    Only modify
+    the lighting. Render realistic film-set lighting with natural exposure, believable
+    shadows, practical light behavior, cinematic contrast, and physically plausible
+    color temperature.
+
+
+    Strictly follow the lighting plan below before rendering:
+
+    {PLAN}'

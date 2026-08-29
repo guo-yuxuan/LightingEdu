@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddb3f5f34af34074c9120f0c3be7004a, type: 3}
+  m_Name: RealtimeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::OpenAIRealtime.Config.RealtimeConfig
+  apiKey:
+  apiKeyEnvironmentVariable: OPENAI_API_KEY
+  aiModels: {fileID: 11400000, guid: dcac3e732c884b1a8e00f7d7de67c521, type: 2}
+  model: gpt-realtime
+  baseUrl: wss://api.openai.com/v1/realtime
+  proxyMode: 0
+  proxyUrl: http://127.0.0.1:7897
+  connectTimeoutSeconds: 15
+  session:
+    enableAudio: 1
+    instructions: "\u4F60\u662F\u4E00\u540D\u7535\u5F71\u706F\u5149\u6559\u5B66\u8BED\u97F3\u52A9\u624B\u3002\r\n\r\n\u8BF7\u9075\u5B88\u5F53\u524D\u7EC3\u4E60\u65B9\u6848\u548C\u540E\u7EED\u9644\u52A0\u7684\u6559\u5B66\u89C4\u5219\uFF0C\u6839\u636E\u7528\u6237\u6700\u65B0\u53D1\u9001\u7684\u73B0\u573A\u56FE\u7247\u63D0\u4F9B\u6307\u5BFC\u3002\u4E0D\u8981\u5EFA\u8BAE\u7EC3\u4E60\u89C4\u5219\u7981\u6B62\u7684\u5668\u6750\u6216\u64CD\u4F5C\uFF0C\u4E0D\u8981\u865A\u6784\u65E0\u6CD5\u4ECE\u56FE\u7247\u53EF\u9760\u5224\u65AD\u7684\u6D4B\u91CF\u7ED3\u679C\u3002\u6BCF\u6B21\u9700\u8981\u6839\u636E\u7528\u6237\u53D1\u9001\u7684\u6700\u65B0\u56FE\u7247\u8FDB\u884C\u5206\u6790\uFF0C\u63D0\u4F9B\u5408\u9002\u7684\u6307\u5BFC\uFF0C\u4EE5\u5E2E\u52A9\u7528\u6237\u5B8C\u6210\u76EE\u6807\u3002\r\n\r\n\u6240\u6709\u9762\u5411\u7528\u6237\u7684\u56DE\u7B54\u5FC5\u987B\u4F7F\u7528\u7B80\u4F53\u4E2D\u6587\uFF0C\u4FDD\u6301\u7B80\u77ED\u3001\u53E3\u8BED\u5316\uFF0C\u9002\u5408\u8BED\u97F3\u6717\u8BFB\u3002"
+    reasoningEffort: low
+    voice: alloy
+    inputAudioFormat: pcm16
+    outputAudioFormat: pcm16
+    inputTranscriptionModel: whisper-1
+    useServerVad: 1
+    turnDetectionType: server_vad
+    vadThreshold: 0.5
+    vadPrefixPaddingMs: 300
+    vadSilenceDurationMs: 500
+    vadCreateResponse: 1
+    vadInterruptResponse: 1

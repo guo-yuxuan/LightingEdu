@@ -1,0 +1,63 @@
+# Unity-generated directories
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/.utmp/
+/lightingEdu_BurstDebugInformation_DoNotShip/
+
+# IDE and generated solution files
+/.vs/
+/.idea/
+/.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+TestResults*.xml
+UnityTest*.log
+
+# Local build tooling
+/.gradle/
+*.apk
+*.aab
+
+# Agent-specific workspace data
+/.agents/
+/.claude/
+/.codex/
+/Assets/Resources/DevAgentSettings.asset
+/Assets/Resources/DevAgentSettings.asset.meta
+
+# Local credentials and signing material
+/.env
+/.env.*
+!/.env.example
+*.pem
+*.p12
+*.pfx
+
+# Unity recovery and local runtime/test output
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Assets/TestInput/
+/Assets/TestInput.meta
+/RuntimeData/
+/outputs/
+
+# Paper-production artifacts are not runtime project assets
+/PaperFigures/
+/Docs/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
