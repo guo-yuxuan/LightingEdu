@@ -20,21 +20,6 @@ The default and only build scene is `Assets/Scenes/lightedu.unity`.
 - Photo-based progress checks and spatial placement guidance
 - Training report and reinforcement-plan generation
 
-## Credentials
-
-No API key is included in this repository. Both configuration assets keep their `apiKey` field blank and fall back to the `OPENAI_API_KEY` environment variable:
-
-- `Assets/Scripts/LightingDesign/LightingDesignConfig.asset`
-- `Assets/Scripts/OpenAIRealtime/RealtimeConfig.asset`
-
-For an Editor session started from PowerShell, set the key only in the current process before launching Unity:
-
-```powershell
-$env:OPENAI_API_KEY = "your-api-key"
-```
-
-Do not commit a key to either ScriptableObject asset. A long-lived API key embedded in an Android/Quest build can be extracted; production distribution should obtain short-lived credentials from a trusted backend.
-
 ## Open and run
 
 1. Install Unity `6000.3.18f1` with Android Build Support.
